@@ -8,10 +8,15 @@
 
 # Kolorize
 
-Perceptual color tools for building and managing flexible color systems. Work
-with individual colors in HCT, create tonal palettes from a base color, correct
-color pairs, check WCAG contrast, and explore alternatives. Use the modules
-independently and compose them into the design system your product needs.
+Kolorize is a small color library built around one idea: you should be able to
+make a color lighter or darker without it turning into a different color. The
+main type, `Hct`, keeps hue and chroma visually steady as tone changes, which is
+exactly what you want for tonal scales and UI states.
+
+Around that, it handles the unglamorous parts: WCAG contrast checks, contrast
+repair, alternative suggestions, and light/dark themes. It is ESM, synchronous,
+and has no runtime dependencies. Import a subpath and leave the rest out of your
+bundle.
 
 ## Install
 
@@ -19,119 +24,44 @@ independently and compose them into the design system your product needs.
 npm install kolorize
 ```
 
-Kolorize is an ECMAScript module and has no runtime dependencies.
+Node 18 or newer. The package is an ES module.
 
-## Modules
+## Colors
 
-| Import                 | What it helps with                                                          |
-| ---------------------- | --------------------------------------------------------------------------- |
-| `kolorize/hct`         | Create and inspect colors in HCT and convert them to HEX and other formats  |
-| `kolorize/contrast`    | Measure luminance, calculate WCAG contrast, and build reports               |
-| `kolorize/correction`  | Correct a color or a layered color pair, with configurable comfort strength |
-| `kolorize/suggestions` | Generate contrast-oriented color alternatives                               |
-| `kolorize/theme`      | Generate HCT tonal palettes and light/dark semantic color schemes            |
-
-## Architecture
-
-The public API keeps its value objects (`Hct`, contrast reports, correction
-results), but all numeric work happens in a small scalar core under
-`src/internal/core`:
-
-- `channels.ts` — ARGB packing, hex parsing/formatting, sRGB transfer functions
-  and relative luminance.
-- `hct.ts` — CAM16 forward/inverse transforms and the sRGB gamut solver.
-- `contrast.ts` — WCAG ratios and an **O(1) tone solver**.
-
-Core functions return one number (or a boolean) and never mutate module state.
-`Hct` is a façade that resolves its packed RGB once in the factory; contrast and
-correction APIs are thin wrappers around the core. Everything is synchronous:
-there is no `async`, `await` or `Promise` anywhere in the library.
-
-This shape lets bundlers drop entire modules when they are unused. For example,
-an app that only reads the AA threshold bundles a single constant instead of
-the color-science code. CAM16 math itself is not evaluated at build time —
-minifiers cannot constant-fold `Math.pow` chains across modules — but pure
-exports such as `AA`, `AAA`, `LARGE` and `UI` are folded to literals.
-
-## Quick start
+`Hct` stores three coordinates: hue in degrees, chroma, and tone on the CIE L*
+scale from 0 (black) to 100 (white). Instances are immutable, so changing a
+coordinate gives you a new color.
 
 ```ts
-import { getContrastReport } from "kolorize/contrast";
 import { Hct } from "kolorize/hct";
 
 const brand = Hct.hex("#0be07d");
-const darkerBrand = Hct.from(brand.hue, brand.chroma, 40);
+const darker = brand.with({ t: 40 });
 
-console.log(darkerBrand.hex.hex);
-console.log(getContrastReport(darkerBrand, "#ffffff").passesAA);
+console.log(darker.hex.hex); // a darker green
+console.log(brand.hex.hex); // #0be07d, unchanged
 ```
 
-## Correct a color pair
-
-`correctColorPair` adjusts both layers and returns the final contrast report.
-Choose which layer should be tone-adjusted to meet the target. `strength`
-controls how much tone/chroma are softened and how strongly the colors are
-harmonized.
+You can also start from coordinates or raw channels:
 
 ```ts
-import { correctColorPair } from "kolorize/correction";
-
-const result = correctColorPair("#00ff40", "#ff0000", {
-	role: "upper",
-	minContrast: 4.5,
-	strength: "medium",
-});
-
-console.log(result.upper.corrected.hex.hex);
-console.log(result.under.corrected.hex.hex);
-console.log(result.contrast.ratio);
-console.log(result.contrast.passesAA);
+Hct.from(210, 40, 50); // hue, chroma, tone
+Hct.rgb(17, 83, 219); // 8-bit sRGB channels
+Hct.argb(0x80445566); // packed ARGB, alpha in the high byte
 ```
 
-Use `correctColor` when adjusting one color against a fixed color:
+Read a color back as `hex`, `hexa`, `rgb`, `rgba`, `argb`, `hsl`, `hsla`, or
+`hct`. Alpha survives conversions; hex strings include it only when the color is
+translucent. `toArgb()` returns the packed integer, and `toJSON()` gives you
+every format in one object.
 
-```ts
-import { correctColor } from "kolorize/correction";
+Out-of-gamut chroma is reduced when a color is created, so hue and tone survive
+even when the requested chroma does not fit sRGB.
 
-const result = correctColor("#0be07d", {
-	against: "#ffffff",
-	role: "upper",
-	minContrast: 4.5,
-	strength: "soft",
-});
+## Contrast
 
-console.log(result.corrected.hex.hex);
-console.log(result.contrast?.passesAA);
-```
-
-Available correction strengths are `"soft"`, `"medium"`, and `"strong"`.
-Explicit `toneRange` and `chromaRange` options can further tailor a correction.
-
-The numeric enums exported by `kolorize/correction` can be used instead of the
-string literals. They are plain `as const` objects, so no runtime enum wrapper
-is emitted:
-
-```ts
-import { correctColor, Layer, Preference, Strength } from "kolorize/correction";
-
-const result = correctColor("#00ff40", {
-	against: "#ff0000",
-	strength: Strength.Medium,
-	role: Layer.Upper,
-	prefer: Preference.Closest,
-	minContrast: 4.5,
-});
-```
-
-Contrast correction solves the required tone directly from the WCAG equation
-instead of scanning a tone ladder, so its cost does not grow with the requested
-ratio or the configured step.
-
-## Validate contrast
-
-Reports include the measured ratio and checks for normal text, large text, and
-user-interface elements. Translucent colors are composited in layer order:
-`upper` over `under`.
+Most of the time you want the report: ratio, AA/AAA checks, and separate checks
+for large text and UI components.
 
 ```ts
 import { getContrastReport, meetsContrast } from "kolorize/contrast";
@@ -143,18 +73,67 @@ console.log(report.passesAA);
 console.log(meetsContrast("#10261b", "#ffffff", 7));
 ```
 
-The thresholds are also exported as scalars for build-time folding:
+If you just need a threshold, the constants are plain numbers that minifiers can
+inline:
 
 ```ts
 import { AA, AAA, LARGE, UI } from "kolorize/contrast";
 
-console.log(AA); // 4.5, emitted as a literal by minifiers
+console.log(AA); // 4.5
 ```
 
-## Explore alternatives
+Translucent colors are composited in layer order: `upper` over `under`, then
+`under` over the backdrop (white by default). Pass `backdrop` when that matters.
+Thresholds can be overridden per call with `thresholds`.
 
-Suggestions are sorted by contrast ratio. Set the candidate's layer with
-`role`, then filter to a minimum ratio if needed.
+## Correction
+
+`correctColorPair` softens both colors and adjusts one layer until the pair hits
+a contrast target. Use `role` to pick that layer and `strength` to control how
+much chroma and tone are softened.
+
+```ts
+import { correctColorPair } from "kolorize/correction";
+
+const result = correctColorPair("#00ff40", "#ff0000", {
+	role: "upper",
+	minContrast: 4.5,
+	strength: "medium",
+});
+
+console.log(result.upper.corrected.hex.hex);
+console.log(result.contrast.ratio);
+console.log(result.contrast.passesAA);
+```
+
+For a single color against a fixed one, use `correctColor`:
+
+```ts
+import { correctColor } from "kolorize/correction";
+
+const result = correctColor("#0be07d", {
+	against: "#ffffff",
+	minContrast: 4.5,
+	strength: "soft",
+});
+
+console.log(result.corrected.hex.hex);
+console.log(result.contrast?.passesAA);
+```
+
+Strengths are `"soft"`, `"medium"`, and `"strong"`. Tune the comfort ranges with
+`toneRange` and `chromaRange`, or pick a direction with `prefer`. If you prefer
+numeric options, `Layer`, `Preference`, and `Strength` are exported from the
+same module as plain `as const` objects.
+
+The contrast solver inverts the WCAG equation directly instead of walking a tone
+ladder. Cost does not depend on the requested ratio or a step size.
+
+## Suggestions
+
+`getContrastReport` tells you whether a pair works. `suggestContrastColors`
+finds colors that do. Results are sorted by contrast ratio, deduplicated, and
+tagged with how each candidate was generated.
 
 ```ts
 import { suggestContrastColors } from "kolorize/suggestions";
@@ -166,15 +145,19 @@ const alternatives = suggestContrastColors("#0be07d", {
 });
 
 for (const suggestion of alternatives) {
-	console.log(suggestion.hex, suggestion.ratio);
+	console.log(suggestion.hex, suggestion.ratio, suggestion.source);
 }
 ```
 
-## Generate themes
+Set `role: "under"` to get colors that sit beneath your input. There are also
+`suggestContrastColor` for the single best option, `suggestContrastColorsBothWays`
+for both directions at once, and `suggestContrastPair` for the best of each.
 
-`createTheme` derives memoized tonal palettes and light/dark semantic roles
-from one primary seed. Secondary, tertiary, neutral, neutral-variant, and error
-palettes can be overridden without replacing the defaults for other roles.
+## Themes
+
+`createTheme` takes one seed and gives you light and dark schemes plus the
+tonal palettes behind them. Override the secondary, tertiary, neutral,
+neutral-variant, or error palette without touching the defaults for the rest.
 
 ```ts
 import { createTheme } from "kolorize/theme";
@@ -187,49 +170,65 @@ console.log(theme.schemes.light.primary.hex.hex);
 console.log(theme.schemes.dark.surface.hex.hex);
 ```
 
-Only requested palette tones are rendered, and repeat requests reuse the same
-immutable `Hct` color instance.
+Palettes render tones on demand and cache them, so asking for tone 40 twice
+returns the same immutable `Hct` instance. `theme.palettes` holds the light-mode
+palettes; each scheme also has its own `palettes` property.
 
-For a custom scheme, extend `Scheme` and override only the role getter you want
-to change. `createTheme` passes the seed, mode, and shared palettes to the
-custom class for both light and dark schemes:
+To pick a different flavor, pass a scheme class:
+
+```ts
+import { createTheme, SchemeTonalSpot } from "kolorize/theme";
+
+const materialTheme = createTheme("#744c9d", { scheme: SchemeTonalSpot });
+```
+
+The built-in variants are `SchemeMonochrome`, `SchemeNeutral`,
+`SchemeTonalSpot`, `SchemeVibrant`, `SchemeExpressive`, `SchemeFidelity`,
+`SchemeContent`, `SchemeRainbow`, `SchemeFruitSalad`, `SchemeCmf`, `SchemeSoft`,
+`SchemeMuted`, `SchemeWarm`, `SchemeCool`, and `SchemeHighContrast`.
+`LightScheme` and `DarkScheme` are the plain defaults.
+
+For your own roles, extend `Scheme` and override only what you need. Both
+schemes are built with the same class:
 
 ```ts
 import { createTheme, Scheme } from "kolorize/theme";
 
 class BrandScheme extends Scheme {
-  override get primary() {
-    return this.palettes.primary.getTone(this.mode === "light" ? 35 : 85);
-  }
+	override get primary() {
+		return this.palettes.primary.getTone(this.mode === "light" ? 35 : 85);
+	}
 }
 
 const brandTheme = createTheme("#6750a4", { scheme: BrandScheme });
 ```
 
-`LightScheme` and `DarkScheme` are also exported as the built-in defaults.
-
-Choose a built-in color variant by passing its scheme class. The supported
-variants are `SchemeMonochrome`, `SchemeNeutral`, `SchemeTonalSpot`,
-`SchemeVibrant`, `SchemeExpressive`, `SchemeFidelity`, `SchemeContent`,
-`SchemeRainbow`, `SchemeFruitSalad`, `SchemeCmf`, `SchemeSoft`, `SchemeMuted`,
-`SchemeWarm`, `SchemeCool`, and `SchemeHighContrast`:
+Need more than the standard palettes? Add named ones; both schemes share them.
 
 ```ts
-import { createTheme, SchemeTonalSpot } from "kolorize/theme";
+import { createTheme, Scheme } from "kolorize/theme";
 
-const materialTheme = createTheme("#744c9d", {
-	scheme: SchemeTonalSpot,
+class ExtendedScheme extends Scheme {
+	override get primary() {
+		return this.tone("brand", 35, 85);
+	}
+}
+
+const extendedTheme = createTheme("#6750a4", {
+	scheme: ExtendedScheme,
+	additionalPaletteSeeds: {
+		brand: "#00a884",
+		campaign: "#b3261e",
+	},
 });
 
-console.log(materialTheme.schemes.light.primary.hex.hex);
-console.log(materialTheme.schemes.dark.primary.hex.hex);
+console.log(
+	extendedTheme.schemes.light.palettes["campaign"].getTone(40).hex.hex,
+);
 ```
 
-Variant palettes are generated separately for light and dark modes. The
-top-level `theme.palettes` contains the light-mode palettes; use
-`theme.schemes.light.palettes` or `theme.schemes.dark.palettes` to inspect the
-palettes for a specific mode. `SchemeCmf` also accepts extra source colors with
-`sourceColors`, where the primary seed remains the first source:
+`SchemeCmf` can use extra source colors for its tertiary and error hues. Pass
+them with `sourceColors`; the seed is always the first source.
 
 ```ts
 import { createTheme, SchemeCmf } from "kolorize/theme";
@@ -240,34 +239,10 @@ const cmfTheme = createTheme("#6750a4", {
 });
 ```
 
-Add arbitrary named color palettes alongside the standard roles. Both light
-and dark schemes share these palettes, and custom schemes can use them to
-derive their role colors:
+## Color helpers
 
-```ts
-class ExtendedScheme extends Scheme {
-  override get primary() {
-    return this.tone("brand", 35, 85);
-  }
-}
-
-const extendedTheme = createTheme("#6750a4", {
-  scheme: ExtendedScheme,
-  additionalPaletteSeeds: {
-    brand: "#00a884",
-    campaign: "#b3261e",
-  },
-});
-
-console.log(
-  extendedTheme.schemes.light.palettes["campaign"].getTone(40).hex.hex,
-);
-```
-
-## Shared color helpers
-
-Theme schemes expose the pure color math they use internally, so custom schemes
-can reuse it instead of copying it:
+The math behind the theme variants is public too, so a custom scheme does not
+have to reinvent it:
 
 ```ts
 import {
@@ -285,29 +260,23 @@ isDislikedColor("#9b9166"); // true
 fixDislikedColor("#9b9166").tone; // 70
 ```
 
-`analogousColors`, `complementColor`, `createColorRelations`, `piecewiseHue`,
-`piecewiseValue`, and `errorPaletteHue` are available from the same module.
-`createColorRelations(seed)` caches the 361 hue samples for one seed; the
-standalone helpers create their own cache on each call.
-
-Hue harmonization used by the corrector is also public:
-
-```ts
-import { harmonizeHue } from "kolorize/correction";
-
-harmonizeHue(350, 10, 15); // 0
-```
+Also available: `piecewiseHue`, `piecewiseValue`, `errorPaletteHue`,
+`analogousColors`, `complementColor`, and `createColorRelations`. The last one
+caches 361 hue samples for one seed; the standalone functions build their own
+cache on each call. Hue harmonization for correction is exported as
+`harmonizeHue` from `kolorize/correction`.
 
 ## Performance notes
 
-- Contrast ratios take packed ARGB integers internally; the string-to-ARGB
-  conversion happens once at the API boundary.
-- The default opaque-white backdrop is a constant, so fully opaque pairs never
-  allocate or re-parse a backdrop color.
-- Tone correction is O(1): the WCAG equation is inverted and the result is
-  converted to CIE L* directly.
-- Suggestion generation inspects at most fourteen constant-size candidates rather
-  than materialising a full tonal ladder.
+- Public objects are thin wrappers. Numeric work happens in a small scalar core
+  under `src/internal/core`, and core functions do not mutate module state.
+- Hex parsing happens once at the API boundary; internal contrast math uses
+  packed ARGB integers.
+- Contrast correction and tone solving are O(1).
+- Suggestions look at fourteen fixed candidates instead of a full tonal ladder.
+
+Everything is synchronous. Subpath imports and `sideEffects: false` let bundlers
+drop modules you never use.
 
 ## Development
 
@@ -317,9 +286,8 @@ npm run typecheck
 npm run check
 ```
 
-## Benchmarks
+Benchmarks against other libraries live in [`bench/README.md`](./bench/README.md).
 
-Para comparar las operaciones comunes de HCT y contraste con otras bibliotecas,
-consulta [`bench/README.md`](./bench/README.md).
+## License
 
-Kolorize is licensed under the [MIT License](./LICENSE).
+Kolorize is released under the [MIT License](./LICENSE).
