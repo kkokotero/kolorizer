@@ -1,4 +1,4 @@
-import { Hct } from "@kolorize/hct";
+import { Hct } from "@kolorizer/hct";
 import {
 	analogousColors,
 	colorTemperature,
@@ -7,7 +7,7 @@ import {
 	fixDislikedColor,
 	isDislikedColor,
 	relativeTemperature,
-} from "@kolorize/theme";
+} from "@kolorizer/theme";
 import { describe, expect, it } from "vitest";
 
 describe("colorTemperature", () => {

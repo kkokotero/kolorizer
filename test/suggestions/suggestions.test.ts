@@ -3,7 +3,7 @@ import {
 	suggestContrastPair,
 	suggestContrastColors,
 	suggestContrastColorsBothWays,
-} from "@kolorize/suggestions";
+} from "@kolorizer/suggestions";
 import { describe, expect, it } from "vitest";
 
 describe("suggestContrastColor", () => {

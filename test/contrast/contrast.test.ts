@@ -3,7 +3,7 @@ import {
 	meetsContrast,
 	getRelativeLuminance,
 	getContrastReport,
-} from "@kolorize/contrast";
+} from "@kolorizer/contrast";
 import { describe, expect, it } from "vitest";
 
 describe("getRelativeLuminance", () => {

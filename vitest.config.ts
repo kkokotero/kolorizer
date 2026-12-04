@@ -5,8 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	resolve: {
 		alias: {
-			// Maps `@kolorize/*` to the `src/*` directory for tests.
-			"@kolorize": fileURLToPath(new URL("./src", import.meta.url)),
+			// Maps `@kolorizer/*` to the `src/*` directory for tests.
+			"@kolorizer": fileURLToPath(new URL("./src", import.meta.url)),
 		},
 	},
 	test: {

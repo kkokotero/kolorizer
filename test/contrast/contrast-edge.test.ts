@@ -4,19 +4,19 @@ import {
 	getContrastReport,
 	getRelativeLuminance,
 	meetsContrast,
-} from "@kolorize/contrast";
-import { Hct } from "@kolorize/hct";
-import { OPAQUE_BLACK, OPAQUE_WHITE } from "@kolorize/internal/core/channels";
+} from "@kolorizer/contrast";
+import { Hct } from "@kolorizer/hct";
+import { OPAQUE_BLACK, OPAQUE_WHITE } from "@kolorizer/internal/core/channels";
 import {
 	passesAAFromArgb,
 	passesAAAFromArgb,
 	passesLargeFromArgb,
 	passesUIFromArgb,
-} from "@kolorize/internal/core/contrast/checks";
+} from "@kolorizer/internal/core/contrast/checks";
 import {
 	contrastLevelFromArgb,
 	contrastRatioFromArgb,
-} from "@kolorize/internal/core/contrast/ratio";
+} from "@kolorizer/internal/core/contrast/ratio";
 import { describe, expect, it } from "vitest";
 
 describe("contrast input edge cases", () => {

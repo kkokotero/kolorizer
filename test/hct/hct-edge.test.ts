@@ -1,5 +1,5 @@
-import { Hct } from "@kolorize/hct";
-import { serializeColorFormats } from "@kolorize/hct/formats/serialization";
+import { Hct } from "@kolorizer/hct";
+import { serializeColorFormats } from "@kolorizer/hct/formats/serialization";
 import { describe, expect, it } from "vitest";
 
 const FORMAT_KEYS = [

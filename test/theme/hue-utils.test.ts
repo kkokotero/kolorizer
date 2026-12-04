@@ -4,7 +4,7 @@ import {
 	piecewiseHue,
 	piecewiseValue,
 	rotateHue,
-} from "@kolorize/theme";
+} from "@kolorizer/theme";
 import { describe, expect, it } from "vitest";
 
 describe("normalizeHue", () => {

@@ -1,4 +1,4 @@
-import { normalizeHct } from "@kolorize/hct/coordinates";
+import { normalizeHct } from "@kolorizer/hct/coordinates";
 import { describe, expect, it } from "vitest";
 
 describe("normalizeHct", () => {

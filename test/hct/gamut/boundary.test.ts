@@ -1,9 +1,9 @@
-import { cam16HueFromLinear } from "@kolorize/hct/color-science/cam16";
+import { cam16HueFromLinear } from "@kolorizer/hct/color-science/cam16";
 import {
 	findBoundarySegment,
 	getLuminancePlaneVertices,
-} from "@kolorize/hct/gamut/boundary-segment";
-import { refineToEncodedBoundary } from "@kolorize/hct/gamut/srgb-boundary";
+} from "@kolorizer/hct/gamut/boundary-segment";
+import { refineToEncodedBoundary } from "@kolorizer/hct/gamut/srgb-boundary";
 import { describe, expect, it } from "vitest";
 
 const TWO_PI = 2 * Math.PI;

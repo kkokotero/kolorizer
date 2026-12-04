@@ -1,8 +1,8 @@
-import { forwardCam16Linear } from "@kolorize/hct/color-science/cam16";
-import { gammaCompressSrgbChannel } from "@kolorize/hct/color-science/srgb";
-import { solveGamutBoundary } from "@kolorize/hct/gamut/geometry";
-import { isBufferInGamut } from "@kolorize/hct/gamut/lightness";
-import { resolveChromaAndTone } from "@kolorize/hct/gamut/solver";
+import { forwardCam16Linear } from "@kolorizer/hct/color-science/cam16";
+import { gammaCompressSrgbChannel } from "@kolorizer/hct/color-science/srgb";
+import { solveGamutBoundary } from "@kolorizer/hct/gamut/geometry";
+import { isBufferInGamut } from "@kolorizer/hct/gamut/lightness";
+import { resolveChromaAndTone } from "@kolorizer/hct/gamut/solver";
 import { describe, expect, it } from "vitest";
 
 const angularDistanceDegrees = (a: number, b: number): number => {

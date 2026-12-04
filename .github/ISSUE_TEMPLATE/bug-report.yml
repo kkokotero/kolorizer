@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report incorrect behavior in kolorize
+description: Report incorrect behavior in kolorizer
 title: "[Bug]: "
 labels: ["bug"]
 
@@ -7,8 +7,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: kolorize version
-      description: Which version of kolorize are you using?
+      label: kolorizer version
+      description: Which version of kolorizer are you using?
       placeholder: 0.2.1
     validations:
       required: true

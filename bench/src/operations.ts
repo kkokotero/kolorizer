@@ -8,7 +8,7 @@ import Color from "colorjs.io";
 import { getContrastRatio } from "../../src/contrast/index.js";
 import { Hct } from "../../src/hct/index.js";
 
-export const kolorizeHctFromHex = (hex: string) => Hct.hex(hex);
+export const kolorizerHctFromHex = (hex: string) => Hct.hex(hex);
 
 export const materialHctFromHex = (hex: string) =>
 	MaterialHct.fromInt(argbFromHex(hex));
@@ -16,7 +16,7 @@ export const materialHctFromHex = (hex: string) =>
 export const panmdaaHctFromHex = (hex: `#${string}`) =>
 	PanmdaaColor.fromHex(hex).toHct();
 
-export const kolorizeArgbFromHct = (
+export const kolorizerArgbFromHct = (
 	hue: number,
 	chroma: number,
 	tone: number,
@@ -34,7 +34,7 @@ export const panmdaaArgbFromHct = (
 	tone: number,
 ): number => PanmdaaHct.from(hue, chroma, tone).toInt();
 
-export const kolorizeContrastRatio = (foreground: string, background: string) =>
+export const kolorizerContrastRatio = (foreground: string, background: string) =>
 	getContrastRatio(foreground, background);
 
 export const materialContrastRatio = (

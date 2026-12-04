@@ -1,7 +1,7 @@
 /*
  * Copyright 2021 Google LLC
  * Copyright 2026 Panmdaa
- * Derived from Material Color Utilities and adapted for kolorize.
+ * Derived from Material Color Utilities and adapted for kolorizer.
  * SPDX-License-Identifier: Apache-2.0
  */
 /**

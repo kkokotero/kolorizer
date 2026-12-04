@@ -10,7 +10,7 @@ test("HEX to HCT conversion", async ({ bench }) => {
 		...hexToHct.cases.map(({ name, run }) => bench(name, run)),
 		benchmarkOptions,
 	);
-	expect(results.get("Kolorize").throughput.mean).toBeGreaterThan(0);
+	expect(results.get("Kolorizer").throughput.mean).toBeGreaterThan(0);
 	expect(
 		results.get("Material Color Utilities").throughput.mean,
 	).toBeGreaterThan(0);
@@ -21,7 +21,7 @@ test("HCT to ARGB conversion", async ({ bench }) => {
 		...hctToArgb.cases.map(({ name, run }) => bench(name, run)),
 		benchmarkOptions,
 	);
-	expect(results.get("Kolorize").throughput.mean).toBeGreaterThan(0);
+	expect(results.get("Kolorizer").throughput.mean).toBeGreaterThan(0);
 	expect(
 		results.get("Material Color Utilities").throughput.mean,
 	).toBeGreaterThan(0);
@@ -32,7 +32,7 @@ test("WCAG 2.1 contrast ratio", async ({ bench }) => {
 		...contrastRatio.cases.map(({ name, run }) => bench(name, run)),
 		benchmarkOptions,
 	);
-	expect(results.get("Kolorize").throughput.mean).toBeGreaterThan(0);
+	expect(results.get("Kolorizer").throughput.mean).toBeGreaterThan(0);
 	expect(
 		results.get("Material Color Utilities").throughput.mean,
 	).toBeGreaterThan(0);

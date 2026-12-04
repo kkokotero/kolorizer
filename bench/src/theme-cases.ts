@@ -70,15 +70,15 @@ function createSeedCycle(): () => (typeof seeds)[number] {
 	};
 }
 
-function resolveKolorizeRoles(scheme: ThemeColorScheme): number[] {
+function resolveKolorizerRoles(scheme: ThemeColorScheme): number[] {
 	return roleNames.map((role) => scheme[role].toArgb());
 }
 
-export function createKolorizeTheme(seed: string): number[] {
+export function createKolorizerTheme(seed: string): number[] {
 	const theme = createTheme(seed, { scheme: SchemeTonalSpot });
 	return [
-		...resolveKolorizeRoles(theme.schemes.light),
-		...resolveKolorizeRoles(theme.schemes.dark),
+		...resolveKolorizerRoles(theme.schemes.light),
+		...resolveKolorizerRoles(theme.schemes.dark),
 	];
 }
 
@@ -104,14 +104,14 @@ export function createPanmdaaTheme(seed: `#${string}`): number[] {
 }
 
 export function createThemeBenchmarkCases(): BenchmarkCase[] {
-	const nextKolorizeSeed = createSeedCycle();
+	const nextKolorizerSeed = createSeedCycle();
 	const nextMaterialSeed = createSeedCycle();
 	const nextPanmdaaSeed = createSeedCycle();
 
 	return [
 		{
-			name: "Kolorize",
-			run: () => createKolorizeTheme(nextKolorizeSeed()),
+			name: "Kolorizer",
+			run: () => createKolorizerTheme(nextKolorizerSeed()),
 		},
 		{
 			name: "Material Color Utilities",

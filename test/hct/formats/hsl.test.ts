@@ -1,4 +1,4 @@
-import { unpackHsl } from "@kolorize/hct/formats/hsl";
+import { unpackHsl } from "@kolorizer/hct/formats/hsl";
 import { describe, expect, it } from "vitest";
 
 describe("unpackHsl", () => {

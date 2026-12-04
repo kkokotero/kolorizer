@@ -1,7 +1,7 @@
 import {
 	type HctFormatSet,
 	serializeColorFormats,
-} from "@kolorize/hct/formats/serialization";
+} from "@kolorizer/hct/formats/serialization";
 import { describe, expect, it } from "vitest";
 
 const FORMAT_KEYS = [

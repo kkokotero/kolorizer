@@ -1,4 +1,4 @@
-import { harmonizeHue } from "@kolorize/correction";
+import { harmonizeHue } from "@kolorizer/correction";
 import { describe, expect, it } from "vitest";
 
 describe("harmonizeHue", () => {

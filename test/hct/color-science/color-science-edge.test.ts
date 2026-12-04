@@ -3,19 +3,19 @@ import {
 	createCam16HueFactors,
 	forwardCam16Linear,
 	inverseCam16ToBuffer,
-} from "@kolorize/hct/color-science/cam16";
+} from "@kolorizer/hct/color-science/cam16";
 import {
 	M16_MATRIX,
 	multiplyMatrices,
 	multiplyMatrixVector,
-} from "@kolorize/hct/color-science/matrix";
+} from "@kolorizer/hct/color-science/matrix";
 import {
 	gammaCompressSrgbChannel,
 	linearizeSrgbChannel,
-} from "@kolorize/hct/color-science/srgb";
-import type { Matrix3x3 } from "@kolorize/hct/color-science/types";
-import { CAM16_VIEWING_CONDITIONS } from "@kolorize/hct/color-science/viewing-conditions";
-import { inverseConeResponse } from "@kolorize/internal/core/hct/cam16";
+} from "@kolorizer/hct/color-science/srgb";
+import type { Matrix3x3 } from "@kolorizer/hct/color-science/types";
+import { CAM16_VIEWING_CONDITIONS } from "@kolorizer/hct/color-science/viewing-conditions";
+import { inverseConeResponse } from "@kolorizer/internal/core/hct/cam16";
 import { describe, expect, it } from "vitest";
 
 const ZERO_MATRIX: Matrix3x3 = [

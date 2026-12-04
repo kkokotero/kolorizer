@@ -2,7 +2,7 @@ import {
 	formatHex,
 	formatHexWithAlpha,
 	parseHexColor,
-} from "@kolorize/hct/formats/hex";
+} from "@kolorizer/hct/formats/hex";
 import { describe, expect, it } from "vitest";
 
 describe("parseHexColor", () => {

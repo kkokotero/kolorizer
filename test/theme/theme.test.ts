@@ -1,5 +1,5 @@
-import { getContrastRatio } from "@kolorize/contrast";
-import { Hct } from "@kolorize/hct";
+import { getContrastRatio } from "@kolorizer/contrast";
+import { Hct } from "@kolorizer/hct";
 import {
 	DarkScheme,
 	LightScheme,
@@ -21,8 +21,8 @@ import {
 	SchemeWarm,
 	createTheme,
 	createTonalPalette,
-} from "@kolorize/theme";
-import type { ThemeSchemeConstructor } from "@kolorize/theme";
+} from "@kolorizer/theme";
+import type { ThemeSchemeConstructor } from "@kolorizer/theme";
 import { describe, expect, it } from "vitest";
 
 const variantFixtures: Array<{

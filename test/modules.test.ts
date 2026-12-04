@@ -1,8 +1,8 @@
-import { getContrastReport } from "@kolorize/contrast";
-import { correctColor } from "@kolorize/correction";
-import { getContrastReport as rootGetContrastReport } from "@kolorize/index";
-import { suggestContrastColor } from "@kolorize/suggestions";
-import { createTheme } from "@kolorize/theme";
+import { getContrastReport } from "@kolorizer/contrast";
+import { correctColor } from "@kolorizer/correction";
+import { getContrastReport as rootGetContrastReport } from "@kolorizer/index";
+import { suggestContrastColor } from "@kolorizer/suggestions";
+import { createTheme } from "@kolorizer/theme";
 import { describe, expect, it } from "vitest";
 
 describe("flat module exports", () => {

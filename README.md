@@ -1,14 +1,14 @@
-<img src="./misc/banner.svg" alt="Kolorize" />
+<img src="./misc/banner.svg" alt="Kolorizer" />
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
-  <a href="https://www.npmjs.com/package/kolorize"><img src="https://img.shields.io/npm/v/kolorize.svg" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/kolorize"><img src="https://img.shields.io/npm/dm/kolorize.svg" alt="monthly downloads" /></a>
+  <a href="https://www.npmjs.com/package/kolorizer"><img src="https://img.shields.io/npm/v/kolorizer.svg" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/kolorizer"><img src="https://img.shields.io/npm/dm/kolorizer.svg" alt="monthly downloads" /></a>
 </p>
 
-# Kolorize
+# Kolorizer
 
-Kolorize is a small color library built around one idea: you should be able to
+Kolorizer is a small color library built around one idea: you should be able to
 make a color lighter or darker without it turning into a different color. The
 main type, `Hct`, keeps hue and chroma visually steady as tone changes, which is
 exactly what you want for tonal scales and UI states.
@@ -21,7 +21,7 @@ bundle.
 ## Install
 
 ```sh
-npm install kolorize
+npm install kolorizer
 ```
 
 Node 18 or newer. The package is an ES module.
@@ -33,7 +33,7 @@ scale from 0 (black) to 100 (white). Instances are immutable, so changing a
 coordinate gives you a new color.
 
 ```ts
-import { Hct } from "kolorize/hct";
+import { Hct } from "kolorizer/hct";
 
 const brand = Hct.hex("#0be07d");
 const darker = brand.with({ t: 40 });
@@ -64,7 +64,7 @@ Most of the time you want the report: ratio, AA/AAA checks, and separate checks
 for large text and UI components.
 
 ```ts
-import { getContrastReport, meetsContrast } from "kolorize/contrast";
+import { getContrastReport, meetsContrast } from "kolorizer/contrast";
 
 const report = getContrastReport("#10261b", "#ffffff");
 
@@ -77,7 +77,7 @@ If you just need a threshold, the constants are plain numbers that minifiers can
 inline:
 
 ```ts
-import { AA, AAA, LARGE, UI } from "kolorize/contrast";
+import { AA, AAA, LARGE, UI } from "kolorizer/contrast";
 
 console.log(AA); // 4.5
 ```
@@ -93,7 +93,7 @@ a contrast target. Use `role` to pick that layer and `strength` to control how
 much chroma and tone are softened.
 
 ```ts
-import { correctColorPair } from "kolorize/correction";
+import { correctColorPair } from "kolorizer/correction";
 
 const result = correctColorPair("#00ff40", "#ff0000", {
 	role: "upper",
@@ -109,7 +109,7 @@ console.log(result.contrast.passesAA);
 For a single color against a fixed one, use `correctColor`:
 
 ```ts
-import { correctColor } from "kolorize/correction";
+import { correctColor } from "kolorizer/correction";
 
 const result = correctColor("#0be07d", {
 	against: "#ffffff",
@@ -136,7 +136,7 @@ finds colors that do. Results are sorted by contrast ratio, deduplicated, and
 tagged with how each candidate was generated.
 
 ```ts
-import { suggestContrastColors } from "kolorize/suggestions";
+import { suggestContrastColors } from "kolorizer/suggestions";
 
 const alternatives = suggestContrastColors("#0be07d", {
 	role: "upper",
@@ -160,7 +160,7 @@ tonal palettes behind them. Override the secondary, tertiary, neutral,
 neutral-variant, or error palette without touching the defaults for the rest.
 
 ```ts
-import { createTheme } from "kolorize/theme";
+import { createTheme } from "kolorizer/theme";
 
 const theme = createTheme("#6750a4", {
 	paletteSeeds: { secondary: "#00a884" },
@@ -177,7 +177,7 @@ palettes; each scheme also has its own `palettes` property.
 To pick a different flavor, pass a scheme class:
 
 ```ts
-import { createTheme, SchemeTonalSpot } from "kolorize/theme";
+import { createTheme, SchemeTonalSpot } from "kolorizer/theme";
 
 const materialTheme = createTheme("#744c9d", { scheme: SchemeTonalSpot });
 ```
@@ -192,7 +192,7 @@ For your own roles, extend `Scheme` and override only what you need. Both
 schemes are built with the same class:
 
 ```ts
-import { createTheme, Scheme } from "kolorize/theme";
+import { createTheme, Scheme } from "kolorizer/theme";
 
 class BrandScheme extends Scheme {
 	override get primary() {
@@ -206,7 +206,7 @@ const brandTheme = createTheme("#6750a4", { scheme: BrandScheme });
 Need more than the standard palettes? Add named ones; both schemes share them.
 
 ```ts
-import { createTheme, Scheme } from "kolorize/theme";
+import { createTheme, Scheme } from "kolorizer/theme";
 
 class ExtendedScheme extends Scheme {
 	override get primary() {
@@ -231,7 +231,7 @@ console.log(
 them with `sourceColors`; the seed is always the first source.
 
 ```ts
-import { createTheme, SchemeCmf } from "kolorize/theme";
+import { createTheme, SchemeCmf } from "kolorizer/theme";
 
 const cmfTheme = createTheme("#6750a4", {
 	scheme: SchemeCmf,
@@ -251,7 +251,7 @@ import {
 	isDislikedColor,
 	normalizeHue,
 	rotateHue,
-} from "kolorize/theme";
+} from "kolorizer/theme";
 
 normalizeHue(-30); // 330
 rotateHue(100, [0, 200, 360], [20, -20]); // 120
@@ -264,7 +264,7 @@ Also available: `piecewiseHue`, `piecewiseValue`, `errorPaletteHue`,
 `analogousColors`, `complementColor`, and `createColorRelations`. The last one
 caches 361 hue samples for one seed; the standalone functions build their own
 cache on each call. Hue harmonization for correction is exported as
-`harmonizeHue` from `kolorize/correction`.
+`harmonizeHue` from `kolorizer/correction`.
 
 ## Performance notes
 
@@ -290,4 +290,4 @@ Benchmarks against other libraries live in [`bench/README.md`](./bench/README.md
 
 ## License
 
-Kolorize is released under the [MIT License](./LICENSE).
+Kolorizer is released under the [MIT License](./LICENSE).

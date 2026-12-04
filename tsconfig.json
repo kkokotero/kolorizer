@@ -12,7 +12,7 @@
 		"noEmit": true,
 
 		"paths": {
-			"@kolorize/*": ["./src/*"]
+			"@kolorizer/*": ["./src/*"]
 		},
 
 		"strict": true,

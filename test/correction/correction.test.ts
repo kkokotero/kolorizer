@@ -1,10 +1,10 @@
-import { getContrastReport } from "@kolorize/contrast";
+import { getContrastReport } from "@kolorizer/contrast";
 import {
 	adjustToneForContrast,
 	correctColor,
 	correctColorPair,
-} from "@kolorize/correction";
-import { Hct } from "@kolorize/hct";
+} from "@kolorizer/correction";
+import { Hct } from "@kolorizer/hct";
 import { describe, expect, it } from "vitest";
 
 const hueDistance = (first: number, second: number): number =>

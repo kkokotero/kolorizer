@@ -1,4 +1,4 @@
-import { getContrastReport, getContrastRatio } from "@kolorize/contrast";
+import { getContrastReport, getContrastRatio } from "@kolorizer/contrast";
 import {
 	adjustToneForContrast,
 	correctColor,
@@ -6,8 +6,8 @@ import {
 	Layer,
 	Preference,
 	Strength,
-} from "@kolorize/correction";
-import { Hct } from "@kolorize/hct";
+} from "@kolorizer/correction";
+import { Hct } from "@kolorizer/hct";
 import { describe, expect, it } from "vitest";
 
 describe("adjustToneForContrast edge cases", () => {

@@ -1,10 +1,10 @@
-import { Hct } from "@kolorize/hct";
+import { Hct } from "@kolorizer/hct";
 import {
 	suggestContrastColor,
 	suggestContrastColors,
 	suggestContrastPair,
-} from "@kolorize/suggestions";
-import { createCandidates } from "@kolorize/suggestions/candidates";
+} from "@kolorizer/suggestions";
+import { createCandidates } from "@kolorizer/suggestions/candidates";
 import { describe, expect, it } from "vitest";
 
 describe("suggestion option edge cases", () => {

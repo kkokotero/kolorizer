@@ -1,14 +1,14 @@
-import { gammaCompressSrgbChannel } from "@kolorize/hct/color-science/srgb";
+import { gammaCompressSrgbChannel } from "@kolorizer/hct/color-science/srgb";
 import {
 	findBoundarySegment,
 	getLuminancePlaneVertices,
-} from "@kolorize/hct/gamut/boundary-segment";
+} from "@kolorizer/hct/gamut/boundary-segment";
 import {
 	fitLightnessForY,
 	isBufferInGamut,
-} from "@kolorize/hct/gamut/lightness";
-import { resolveChromaAndTone } from "@kolorize/hct/gamut/solver";
-import { refineToEncodedBoundary } from "@kolorize/hct/gamut/srgb-boundary";
+} from "@kolorizer/hct/gamut/lightness";
+import { resolveChromaAndTone } from "@kolorizer/hct/gamut/solver";
+import { refineToEncodedBoundary } from "@kolorizer/hct/gamut/srgb-boundary";
 import { describe, expect, it } from "vitest";
 
 const luminanceOf = (buffer: [number, number, number]): number =>

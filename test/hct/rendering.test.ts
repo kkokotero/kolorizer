@@ -3,9 +3,9 @@ import {
 	lightnessToLuminanceY,
 	linearizeSrgbChannel,
 	luminanceYToLightness,
-} from "@kolorize/hct/color-science/srgb";
-import { resolveChromaAndTone } from "@kolorize/hct/gamut/solver";
-import { renderHctRgb } from "@kolorize/hct/rendering";
+} from "@kolorizer/hct/color-science/srgb";
+import { resolveChromaAndTone } from "@kolorizer/hct/gamut/solver";
+import { renderHctRgb } from "@kolorizer/hct/rendering";
 import { describe, expect, it } from "vitest";
 
 describe("renderHctRgb", () => {

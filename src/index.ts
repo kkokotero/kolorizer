@@ -1,5 +1,5 @@
 /**
- * Public entry point for the kolorize color library.
+ * Public entry point for the kolorizer color library.
  *
  * The API is grouped into five areas: HCT color objects, WCAG contrast
  * checks, perceptual color correction, contrast suggestions, and semantic

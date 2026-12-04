@@ -1,8 +1,8 @@
-import { createCam16HueFactors } from "@kolorize/hct/color-science/cam16";
+import { createCam16HueFactors } from "@kolorizer/hct/color-science/cam16";
 import {
 	fitLightnessForY,
 	isBufferInGamut,
-} from "@kolorize/hct/gamut/lightness";
+} from "@kolorizer/hct/gamut/lightness";
 import { describe, expect, it } from "vitest";
 
 const luminanceOf = (buffer: [number, number, number]): number =>

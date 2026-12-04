@@ -4,10 +4,10 @@ import {
 	forwardCam16,
 	forwardCam16Linear,
 	inverseCam16ToBuffer,
-} from "@kolorize/hct/color-science/cam16";
-import { DEG_TO_RAD } from "@kolorize/hct/color-science/matrix";
-import { linearizeSrgbByte } from "@kolorize/hct/color-science/srgb";
-import { CAM16_VIEWING_CONDITIONS } from "@kolorize/hct/color-science/viewing-conditions";
+} from "@kolorizer/hct/color-science/cam16";
+import { DEG_TO_RAD } from "@kolorizer/hct/color-science/matrix";
+import { linearizeSrgbByte } from "@kolorizer/hct/color-science/srgb";
+import { CAM16_VIEWING_CONDITIONS } from "@kolorizer/hct/color-science/viewing-conditions";
 import { describe, expect, it } from "vitest";
 
 describe("forwardCam16", () => {

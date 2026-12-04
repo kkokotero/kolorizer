@@ -1,5 +1,5 @@
-import { Hct } from "@kolorize/hct";
-import { linearizeSrgbByte } from "@kolorize/hct/color-science/srgb";
+import { Hct } from "@kolorizer/hct";
+import { linearizeSrgbByte } from "@kolorizer/hct/color-science/srgb";
 import { describe, expect, it } from "vitest";
 
 describe("Hct factories", () => {

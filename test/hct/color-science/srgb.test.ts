@@ -4,7 +4,7 @@ import {
 	linearizeSrgbByte,
 	linearizeSrgbChannel,
 	luminanceYToLightness,
-} from "@kolorize/hct/color-science/srgb";
+} from "@kolorizer/hct/color-science/srgb";
 import { describe, expect, it } from "vitest";
 
 describe("linearizeSrgbChannel", () => {

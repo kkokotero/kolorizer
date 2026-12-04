@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Questions and usage help
     url: https://github.com/kkokotero/kolorize/discussions
-    about: Ask questions and discuss kolorize usage
+    about: Ask questions and discuss kolorizer usage
   - name: Documentation
     url: https://github.com/kkokotero/kolorize#readme
     about: Read the project README and API documentation

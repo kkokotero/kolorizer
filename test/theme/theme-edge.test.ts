@@ -1,4 +1,4 @@
-import { Hct } from "@kolorize/hct";
+import { Hct } from "@kolorizer/hct";
 import {
 	createTheme,
 	createTonalPalette,
@@ -22,7 +22,7 @@ import {
 	type ThemePaletteName,
 	type ThemePaletteSeeds,
 	type ThemeSchemeConstructor,
-} from "@kolorize/theme";
+} from "@kolorizer/theme";
 import { describe, expect, it } from "vitest";
 
 const VARIANTS: ReadonlyArray<{

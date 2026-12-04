@@ -1,4 +1,4 @@
-import { Hct } from "@kolorize/hct";
+import { Hct } from "@kolorizer/hct";
 import { describe, expect, it } from "vitest";
 
 describe("Hct reference color vectors", () => {

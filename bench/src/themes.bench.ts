@@ -8,7 +8,7 @@ test("Complete theme generation", async ({ bench }) => {
 		bench(name, run),
 	);
 	const results = await bench.compare(...benchmarks, benchmarkOptions);
-	expect(results.get("Kolorize").throughput.mean).toBeGreaterThan(0);
+	expect(results.get("Kolorizer").throughput.mean).toBeGreaterThan(0);
 	expect(
 		results.get("Material Color Utilities").throughput.mean,
 	).toBeGreaterThan(0);

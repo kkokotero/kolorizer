@@ -1,11 +1,11 @@
-import { Hct } from "@kolorize/hct";
+import { Hct } from "@kolorizer/hct";
 import {
 	asHct,
 	argbFromColor,
 	flattenRgb,
 	toHex,
 	WHITE_RGB,
-} from "@kolorize/internal/color";
+} from "@kolorizer/internal/color";
 import {
 	alphaFromArgb,
 	argbFromHex,
@@ -20,26 +20,26 @@ import {
 	OPAQUE_WHITE,
 	redFromArgb,
 	relativeLuminanceFromArgb,
-} from "@kolorize/internal/core/channels";
-import { toneForContrast } from "@kolorize/internal/core/contrast";
+} from "@kolorizer/internal/core/channels";
+import { toneForContrast } from "@kolorizer/internal/core/contrast";
 import {
 	fitLightnessForY as fitCoreLightnessForY,
 	hueFactors,
 	isInGamut,
-} from "@kolorize/internal/core/hct/cam16";
+} from "@kolorizer/internal/core/hct/cam16";
 import {
 	decodeHctFromArgb,
 	encodeHctDetailed,
 	hctChromaFromArgb,
 	hctHueFromArgb,
 	hctToneFromArgb,
-} from "@kolorize/internal/core/hct/codec";
+} from "@kolorizer/internal/core/hct/codec";
 import {
 	solveHct,
 	solveHctToArgb,
-} from "@kolorize/internal/core/hct/material-solver";
-import { renderHctDetailed } from "@kolorize/internal/core/hct/rendering";
-import { Layer, Preference, Strength } from "@kolorize/internal/enums";
+} from "@kolorizer/internal/core/hct/material-solver";
+import { renderHctDetailed } from "@kolorizer/internal/core/hct/rendering";
+import { Layer, Preference, Strength } from "@kolorizer/internal/enums";
 import {
 	toLayer,
 	type LayerInput,
@@ -47,7 +47,7 @@ import {
 	type StrengthInput,
 	toPreference,
 	toStrength,
-} from "@kolorize/internal/options";
+} from "@kolorizer/internal/options";
 import { describe, expect, it } from "vitest";
 
 describe("packed channel helpers", () => {

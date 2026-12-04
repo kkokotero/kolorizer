@@ -2,7 +2,7 @@ import {
 	unpackArgb,
 	unpackRgb,
 	unpackRgba,
-} from "@kolorize/hct/formats/packed-rgb";
+} from "@kolorizer/hct/formats/packed-rgb";
 import { describe, expect, it } from "vitest";
 
 describe("unpackRgb", () => {

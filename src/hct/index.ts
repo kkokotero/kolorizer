@@ -14,7 +14,7 @@
  *
  * @example
  * ```ts
- * import { Hct } from "kolorize";
+ * import { Hct } from "kolorizer";
  *
  * const color = Hct.from(240, 48, 50);
  *

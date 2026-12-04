@@ -1,8 +1,8 @@
 import {
 	colorJsContrastRatio,
-	kolorizeArgbFromHct,
-	kolorizeContrastRatio,
-	kolorizeHctFromHex,
+	kolorizerArgbFromHct,
+	kolorizerContrastRatio,
+	kolorizerHctFromHex,
 	materialArgbFromHct,
 	materialContrastRatio,
 	materialHctFromHex,
@@ -60,13 +60,13 @@ function cycle<T>(items: NonEmptyArray<T>): () => T {
 }
 
 export function createBenchmarkComparisons(): BenchmarkComparison[] {
-	const nextKolorizeHex = cycle<ColorPair>(colors);
+	const nextKolorizerHex = cycle<ColorPair>(colors);
 	const nextMaterialHex = cycle<ColorPair>(colors);
 	const nextPanmdaaHex = cycle<ColorPair>(colors);
-	const nextKolorizeHct = cycle<HctCoordinates>(hctCases);
+	const nextKolorizerHct = cycle<HctCoordinates>(hctCases);
 	const nextMaterialHct = cycle<HctCoordinates>(hctCases);
 	const nextPanmdaaHct = cycle<HctCoordinates>(hctCases);
-	const nextKolorizePair = cycle<ColorPair>(colors);
+	const nextKolorizerPair = cycle<ColorPair>(colors);
 	const nextMaterialPair = cycle<ColorPair>(colors);
 	const nextPanmdaaPair = cycle<ColorPair>(colors);
 	const nextColorJsPair = cycle<ColorPair>(colors);
@@ -76,8 +76,8 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 			name: "HEX to HCT conversion",
 			cases: [
 				{
-					name: "Kolorize",
-					run: () => kolorizeHctFromHex(nextKolorizeHex()[0]),
+					name: "Kolorizer",
+					run: () => kolorizerHctFromHex(nextKolorizerHex()[0]),
 				},
 				{
 					name: "Material Color Utilities",
@@ -93,8 +93,8 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 			name: "HCT to ARGB conversion",
 			cases: [
 				{
-					name: "Kolorize",
-					run: () => kolorizeArgbFromHct(...nextKolorizeHct()),
+					name: "Kolorizer",
+					run: () => kolorizerArgbFromHct(...nextKolorizerHct()),
 				},
 				{
 					name: "Material Color Utilities",
@@ -110,8 +110,8 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 			name: "WCAG 2.1 contrast ratio",
 			cases: [
 				{
-					name: "Kolorize",
-					run: () => kolorizeContrastRatio(...nextKolorizePair()),
+					name: "Kolorizer",
+					run: () => kolorizerContrastRatio(...nextKolorizerPair()),
 				},
 				{
 					name: "Material Color Utilities",

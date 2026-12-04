@@ -1,6 +1,6 @@
 # Benchmarks
 
-An isolated project for comparing common color operations in Kolorize with
+An isolated project for comparing common color operations in Kolorizer with
 other color libraries. It is not part of the library's runtime dependencies or
 test suite. Requires Node.js 22.12 or later.
 
@@ -26,17 +26,17 @@ measurement and warmup durations in milliseconds:
 BENCH_TIME_MS=3000 BENCH_WARMUP_MS=500 npm run bench
 ```
 
-`npm run bench:themes` compares complete theme generation in Kolorize,
+`npm run bench:themes` compares complete theme generation in Kolorizer,
 Material Color Utilities, and `@panmdaa/colors`. Each iteration creates light
 and dark schemes from the same seed and resolves the 29 common roles to include
-color materialization cost. Kolorize and `@panmdaa/colors` use Tonal Spot;
+color materialization cost. Kolorizer and `@panmdaa/colors` use Tonal Spot;
 Material Color Utilities uses its standard `themeFromSourceColor` theme.
 `@panmdaa/colors` resolves the same 29 roles rather than materializing its full
 53-role public palette, keeping this workload comparable.
 
 ## Benchmarked operations
 
-| Operation          | Kolorize                | Comparators                                 |
+| Operation          | Kolorizer                | Comparators                                 |
 | ------------------ | ----------------------- | ------------------------------------------- |
 | HEX to HCT         | `Hct.hex`               | Material Color Utilities and `@panmdaa/colors` |
 | HCT to ARGB        | `Hct.from(...).toArgb()` | Material Color Utilities and `@panmdaa/colors` |

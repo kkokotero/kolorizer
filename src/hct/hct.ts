@@ -11,7 +11,7 @@
  *
  * @example
  * ```ts
- * import { Hct } from "kolorize/hct";
+ * import { Hct } from "kolorizer/hct";
  *
  * const brand = Hct.hex("#0be07d");
  * const darker = brand.with({ t: 40 });

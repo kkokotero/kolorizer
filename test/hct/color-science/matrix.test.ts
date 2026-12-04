@@ -7,8 +7,8 @@ import {
 	SRGB_TO_CONE_MATRIX,
 	SRGB_TO_XYZ_MATRIX,
 	XYZ_TO_SRGB_MATRIX,
-} from "@kolorize/hct/color-science/matrix";
-import type { Matrix3x3, RGBTuple } from "@kolorize/hct/color-science/types";
+} from "@kolorizer/hct/color-science/matrix";
+import type { Matrix3x3, RGBTuple } from "@kolorizer/hct/color-science/types";
 import { describe, expect, it } from "vitest";
 
 const IDENTITY: Matrix3x3 = [
