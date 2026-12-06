@@ -36,6 +36,5 @@ test("WCAG 2.1 contrast ratio", async ({ bench }) => {
 	expect(
 		results.get("Material Color Utilities").throughput.mean,
 	).toBeGreaterThan(0);
-	expect(results.get("@panmdaa/colors").throughput.mean).toBeGreaterThan(0);
 	expect(results.get("Color.js").throughput.mean).toBeGreaterThan(0);
 });

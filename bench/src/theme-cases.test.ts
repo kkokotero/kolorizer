@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { commonThemeRoleCount, createThemeBenchmarkCases } from "./theme-cases";
 
 describe("complete theme generation benchmarks", () => {
-	it("materializes the same common roles for both modes in every library", () => {
+	it("materializes the same common roles for both modes in both libraries", () => {
 		const benchmarkCases = createThemeBenchmarkCases();
 
-		expect(benchmarkCases).toHaveLength(3);
+		expect(benchmarkCases).toHaveLength(2);
 		for (const benchmarkCase of benchmarkCases) {
 			const colors = benchmarkCase.run();
 			if (!Array.isArray(colors)) {

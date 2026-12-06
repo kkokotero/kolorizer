@@ -26,26 +26,24 @@ measurement and warmup durations in milliseconds:
 BENCH_TIME_MS=3000 BENCH_WARMUP_MS=500 npm run bench
 ```
 
-`npm run bench:themes` compares complete theme generation in Kolorizer,
-Material Color Utilities, and `@panmdaa/colors`. Each iteration creates light
-and dark schemes from the same seed and resolves the 29 common roles to include
-color materialization cost. Kolorizer and `@panmdaa/colors` use Tonal Spot;
-Material Color Utilities uses its standard `themeFromSourceColor` theme.
-`@panmdaa/colors` resolves the same 29 roles rather than materializing its full
-53-role public palette, keeping this workload comparable.
+`npm run bench:themes` compares complete theme generation in Kolorizer and
+Material Color Utilities. Each iteration creates light and dark schemes from the
+same seed and resolves the 29 common roles to include color materialization
+cost. Kolorizer uses Tonal Spot; Material Color Utilities uses its standard
+`themeFromSourceColor` theme.
 
 ## Benchmarked operations
 
-| Operation          | Kolorizer                | Comparators                                 |
-| ------------------ | ----------------------- | ------------------------------------------- |
-| HEX to HCT         | `Hct.hex`               | Material Color Utilities and `@panmdaa/colors` |
-| HCT to ARGB        | `Hct.from(...).toArgb()` | Material Color Utilities and `@panmdaa/colors` |
-| WCAG 2.1 contrast  | `getContrastRatio`      | Material Color Utilities, `@panmdaa/colors`, and Color.js |
-| Complete theme     | `createTheme`           | Material Color Utilities and `@panmdaa/colors` |
+| Operation         | Kolorizer                | Comparators                           |
+| ----------------- | ------------------------ | ------------------------------------- |
+| HEX to HCT        | `Hct.hex`                | Material Color Utilities              |
+| HCT to ARGB       | `Hct.from(...).toArgb()` | Material Color Utilities              |
+| WCAG 2.1 contrast | `getContrastRatio`       | Material Color Utilities and Color.js |
+| Complete theme    | `createTheme`            | Material Color Utilities              |
 
 Each benchmark cycles through the same fixed set of inputs for every library
 instead of measuring the same value repeatedly. Contrast cases use HEX inputs
-for all four libraries, including any conversion required by their APIs.
+for all three libraries, including any conversion required by their APIs.
 Material Color Utilities converts each color to its HCT tone before calling
 `Contrast.ratioOfTones` because it does not expose a direct contrast-ratio
 calculation from colors. `correctColor` and color suggestions are not compared

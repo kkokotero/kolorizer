@@ -6,9 +6,6 @@ import {
 	materialArgbFromHct,
 	materialContrastRatio,
 	materialHctFromHex,
-	panmdaaArgbFromHct,
-	panmdaaContrastRatio,
-	panmdaaHctFromHex,
 } from "./operations";
 
 export interface BenchmarkCase {
@@ -21,10 +18,7 @@ export interface BenchmarkComparison {
 	cases: BenchmarkCase[];
 }
 
-type ColorPair = readonly [
-	foreground: `#${string}`,
-	background: `#${string}`,
-];
+type ColorPair = readonly [foreground: `#${string}`, background: `#${string}`];
 type HctCoordinates = readonly [hue: number, chroma: number, tone: number];
 type NonEmptyArray<T> = readonly [T, ...T[]];
 
@@ -62,13 +56,10 @@ function cycle<T>(items: NonEmptyArray<T>): () => T {
 export function createBenchmarkComparisons(): BenchmarkComparison[] {
 	const nextKolorizerHex = cycle<ColorPair>(colors);
 	const nextMaterialHex = cycle<ColorPair>(colors);
-	const nextPanmdaaHex = cycle<ColorPair>(colors);
 	const nextKolorizerHct = cycle<HctCoordinates>(hctCases);
 	const nextMaterialHct = cycle<HctCoordinates>(hctCases);
-	const nextPanmdaaHct = cycle<HctCoordinates>(hctCases);
 	const nextKolorizerPair = cycle<ColorPair>(colors);
 	const nextMaterialPair = cycle<ColorPair>(colors);
-	const nextPanmdaaPair = cycle<ColorPair>(colors);
 	const nextColorJsPair = cycle<ColorPair>(colors);
 
 	return [
@@ -83,10 +74,6 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 					name: "Material Color Utilities",
 					run: () => materialHctFromHex(nextMaterialHex()[0]),
 				},
-				{
-					name: "@panmdaa/colors",
-					run: () => panmdaaHctFromHex(nextPanmdaaHex()[0]),
-				},
 			],
 		},
 		{
@@ -100,10 +87,6 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 					name: "Material Color Utilities",
 					run: () => materialArgbFromHct(...nextMaterialHct()),
 				},
-				{
-					name: "@panmdaa/colors",
-					run: () => panmdaaArgbFromHct(...nextPanmdaaHct()),
-				},
 			],
 		},
 		{
@@ -116,10 +99,6 @@ export function createBenchmarkComparisons(): BenchmarkComparison[] {
 				{
 					name: "Material Color Utilities",
 					run: () => materialContrastRatio(...nextMaterialPair()),
-				},
-				{
-					name: "@panmdaa/colors",
-					run: () => panmdaaContrastRatio(...nextPanmdaaPair()),
 				},
 				{
 					name: "Color.js",

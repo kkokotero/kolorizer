@@ -8,24 +8,19 @@ import {
 	materialArgbFromHct,
 	materialContrastRatio,
 	materialHctFromHex,
-	panmdaaArgbFromHct,
-	panmdaaContrastRatio,
-	panmdaaHctFromHex,
 } from "./operations";
 
 describe("HCT operations", () => {
 	it("preserves the packed value when decoding opaque hex colors", () => {
 		expect(kolorizerHctFromHex("#ff0000").toArgb() >>> 0).toBe(0xffff0000);
 		expect(materialHctFromHex("#ff0000").toInt() >>> 0).toBe(0xffff0000);
-		expect(panmdaaHctFromHex("#ff0000").toInt() >>> 0).toBe(0xffff0000);
 	});
 
 	it("renders neutral HCT coordinates to opaque grayscale in both implementations", () => {
 		const kolorizerArgb = kolorizerArgbFromHct(0, 0, 50);
 		const materialArgb = materialArgbFromHct(0, 0, 50);
-		const panmdaaArgb = panmdaaArgbFromHct(0, 0, 50);
 
-		for (const argb of [kolorizerArgb, materialArgb, panmdaaArgb]) {
+		for (const argb of [kolorizerArgb, materialArgb]) {
 			const red = (argb >>> 16) & 0xff;
 			const green = (argb >>> 8) & 0xff;
 			const blue = argb & 0xff;
@@ -41,7 +36,6 @@ describe("WCAG 2.1 contrast operations", () => {
 	const implementations = [
 		["Kolorizer", kolorizerContrastRatio],
 		["Material Color Utilities", materialContrastRatio],
-		["@panmdaa/colors", panmdaaContrastRatio],
 		["Color.js", colorJsContrastRatio],
 	] as const;
 
