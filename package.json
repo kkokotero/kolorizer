@@ -2,9 +2,9 @@
 	"name": "kolorizer",
 	"version": "0.1.0",
 	"private": false,
-	"homepage": "https://github.com/kkokotero/kolorize#readme",
+	"homepage": "https://github.com/kkokotero/kolorizer#readme",
 	"bugs": {
-		"url": "https://github.com/kkokotero/kolorize/issues"
+		"url": "https://github.com/kkokotero/kolorizer/issues"
 	},
 	"license": "MIT",
 	"author": {
@@ -14,7 +14,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/kkokotero/kolorize.git"
+		"url": "git+https://github.com/kkokotero/kolorizer.git"
 	},
 	"files": [
 		"dist",
