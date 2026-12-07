@@ -54,7 +54,7 @@ export const createCandidates = (
 	const candidates: Candidate[] = [];
 	const hexes: string[] = [];
 	const push = (color: Hct, sourceName: ContrastSuggestionSource): void => {
-		const hex = color.hex.hex;
+		const hex = color.hex;
 		if (hexes.includes(hex)) return;
 		hexes.push(hex);
 		candidates.push({ color, source: sourceName });
@@ -93,8 +93,8 @@ export const createCandidates = (
 	if (!includeNeutrals) {
 		return candidates.filter(
 			(candidate) =>
-				candidate.color.hex.hex !== neutralBlack.hex.hex &&
-				candidate.color.hex.hex !== neutralWhite.hex.hex,
+				candidate.color.hex !== neutralBlack.hex &&
+				candidate.color.hex !== neutralWhite.hex,
 		);
 	}
 

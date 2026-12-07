@@ -49,7 +49,7 @@ describe("disliked colors", () => {
 		expect(isDislikedColor(Hct.from(112, 20, 60))).toBe(false);
 		expect(isDislikedColor(Hct.from(100, 16, 60))).toBe(false);
 		expect(isDislikedColor(Hct.from(100, 20, 65))).toBe(false);
-		expect(isDislikedColor(Hct.from(100, 20, 60).hex.hex)).toBe(true);
+		expect(isDislikedColor(Hct.from(100, 20, 60).hex)).toBe(true);
 	});
 
 	it("moves disliked colors to tone 70 and keeps other colors as-is", () => {
@@ -64,7 +64,7 @@ describe("disliked colors", () => {
 		const liked = Hct.hex("#ffffff");
 
 		expect(fixDislikedColor(liked)).toBe(liked);
-		expect(fixDislikedColor("#ffffff").hex.hex).toBe("#ffffff");
+		expect(fixDislikedColor("#ffffff").hex).toBe("#ffffff");
 	});
 });
 
@@ -93,11 +93,11 @@ describe("color relations", () => {
 
 		expect(analogous).toHaveLength(3);
 		expect(analogous[1]).toBe(relations.seed);
-		expect(analogous[1]?.hex.hex).toBe("#6750a4");
-		expect(analogous.map((color) => color.hex.hex)).toEqual(
-			analogousColors("#6750a4", 3, 6).map((color) => color.hex.hex),
+		expect(analogous[1]?.hex).toBe("#6750a4");
+		expect(analogous.map((color) => color.hex)).toEqual(
+			analogousColors("#6750a4", 3, 6).map((color) => color.hex),
 		);
-		expect(relations.complement().hex.hex).toBe("#765b00");
-		expect(complementColor("#6750a4").hex.hex).toBe("#765b00");
+		expect(relations.complement().hex).toBe("#765b00");
+		expect(complementColor("#6750a4").hex).toBe("#765b00");
 	});
 });

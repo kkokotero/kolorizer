@@ -14,19 +14,19 @@ import type {
 } from "./types";
 
 /**
- * All public color-format objects exposed by an HCT instance.
+ * All public color formats exposed by an HCT instance.
  *
  * The shape is used both as the return type of `Hct#toJSON` and as the input
- * contract for {@link serializeColorFormats}. Because every field is a plain
- * object, the whole set can be serialized with `JSON.stringify`.
+ * contract for {@link serializeColorFormats}. Values are either plain strings
+ * or channel objects, so the whole set can be serialized with `JSON.stringify`.
  */
 export type HctFormatSet = {
 	hct: HctChannels;
 	rgb: RgbChannels;
 	rgba: RgbaChannels;
 	argb: ArgbChannels;
-	hex: { hex: string };
-	hexa: { hexa: string };
+	hex: string;
+	hexa: string;
 	hsl: HslChannels;
 	hsla: HslaChannels;
 };

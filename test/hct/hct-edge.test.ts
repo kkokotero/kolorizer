@@ -20,7 +20,7 @@ describe("Hct input edge cases", () => {
 			const color = Hct.hex(hex);
 
 			expect(color.argb.a).toBe(alpha);
-			expect(color.hexa.hexa).toBe(hex);
+			expect(color.hexa).toBe(hex);
 		}
 	});
 
@@ -64,7 +64,7 @@ describe("Hct instance edge cases", () => {
 	it("keeps opaque hex output separate from the translucent string form", () => {
 		const transparent = Hct.rgb(17, 83, 219, 0);
 
-		expect(transparent.hex.hex).toBe("#1153db");
+		expect(transparent.hex).toBe("#1153db");
 		expect(transparent.toString()).toBe("#1153db00");
 	});
 

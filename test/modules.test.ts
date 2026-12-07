@@ -16,7 +16,7 @@ describe("flat module exports", () => {
 			chromaRange: [0, 200],
 		});
 
-		expect(corrected.corrected.hex.hex).toBe("#ffffff");
+		expect(corrected.corrected.hex).toBe("#ffffff");
 		expect(suggestContrastColor("#000000", { role: "upper" })?.hex).toBe(
 			"#ffffff",
 		);

@@ -7,7 +7,7 @@ describe("Hct factories", () => {
 		const color = Hct.hex("#336699");
 
 		expect(color.rgb).toEqual({ r: 51, g: 102, b: 153 });
-		expect(color.hex).toEqual({ hex: "#336699" });
+		expect(color.hex).toBe("#336699");
 		expect(color.hct).toEqual({
 			h: color.hue,
 			c: color.chroma,
@@ -42,15 +42,15 @@ describe("Hct factories", () => {
 	});
 
 	it("maps endpoint tones to black and white", () => {
-		expect(Hct.from(120, 80, 0).hex).toEqual({ hex: "#000000" });
-		expect(Hct.from(240, 80, 100).hex).toEqual({ hex: "#ffffff" });
+		expect(Hct.from(120, 80, 0).hex).toBe("#000000");
+		expect(Hct.from(240, 80, 100).hex).toBe("#ffffff");
 		expect(Hct.from(120, 80, 0).chroma).toBe(0);
 		expect(Hct.from(240, 80, 100).chroma).toBe(0);
 	});
 
 	it("produces the same neutral gray for every hue", () => {
 		for (const hue of [0, 60, 120, 180, 240, 300]) {
-			expect(Hct.from(hue, 0, 50).hex).toEqual({ hex: "#777777" });
+			expect(Hct.from(hue, 0, 50).hex).toBe("#777777");
 		}
 	});
 
@@ -83,8 +83,8 @@ describe("Hct factories", () => {
 	it("parses every hexadecimal notation, with or without a leading hash", () => {
 		expect(Hct.hex("#369").rgb).toEqual({ r: 51, g: 102, b: 153 });
 		expect(Hct.hex("369").rgb).toEqual({ r: 51, g: 102, b: 153 });
-		expect(Hct.hex("#3698").hexa).toEqual({ hexa: "#33669988" });
-		expect(Hct.hex("3698").hexa).toEqual({ hexa: "#33669988" });
+		expect(Hct.hex("#3698").hexa).toBe("#33669988");
+		expect(Hct.hex("3698").hexa).toBe("#33669988");
 		expect(Hct.hex("AABBCC").rgb).toEqual({ r: 170, g: 187, b: 204 });
 	});
 
@@ -103,7 +103,7 @@ describe("Hct factories", () => {
 		];
 
 		for (const hex of hexes) {
-			expect(Hct.hex(hex).hex).toEqual({ hex });
+			expect(Hct.hex(hex).hex).toBe(hex);
 		}
 	});
 
@@ -116,12 +116,12 @@ describe("Hct factories", () => {
 });
 
 describe("Hct instances", () => {
-	it("returns alpha formats as objects", () => {
+	it("returns alpha formats in their public representations", () => {
 		const color = Hct.hex("#33669980");
 
 		expect(color.rgba).toEqual({ r: 51, g: 102, b: 153, a: 0.502 });
 		expect(color.argb).toEqual({ a: 128, r: 51, g: 102, b: 153 });
-		expect(color.hexa).toEqual({ hexa: "#33669980" });
+		expect(color.hexa).toBe("#33669980");
 		expect(color.hsla).toEqual({ ...color.hsl, a: 0.502 });
 	});
 
@@ -136,7 +136,7 @@ describe("Hct instances", () => {
 		const opaque = Hct.rgb(17, 83, 219);
 
 		expect(opaque.toString()).toBe("#1153db");
-		expect(opaque.hexa).toEqual({ hexa: "#1153dbff" });
+		expect(opaque.hexa).toBe("#1153dbff");
 		expect(Hct.rgb(17, 83, 219, 0.5).toString()).toBe("#1153db80");
 	});
 

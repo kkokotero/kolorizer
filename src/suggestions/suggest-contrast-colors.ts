@@ -40,7 +40,7 @@ const toSuggestion = (
 
 	return {
 		color: candidate.color,
-		hex: candidate.color.hex.hex,
+		hex: candidate.color.hex,
 		ratio: report.ratio,
 		report,
 		source: candidate.source,
@@ -87,13 +87,13 @@ export const suggestContrastColors = (
 
 	const contrastOptions: ContrastOptions =
 		options.backdrop !== undefined ? { backdrop: options.backdrop } : {};
-	const sourceHex = source.hex.hex;
+	const sourceHex = source.hex;
 	const suggestions: ContrastSuggestion[] = [];
 
 	for (const candidate of createCandidates(source, options)) {
 		// Do not suggest the source itself. Translucent sources are kept because
 		// their composited appearance can differ from an opaque candidate.
-		if (candidate.color.hex.hex === sourceHex && source.alpha >= 1) {
+		if (candidate.color.hex === sourceHex && source.alpha >= 1) {
 			continue;
 		}
 

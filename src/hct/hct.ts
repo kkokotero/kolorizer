@@ -15,7 +15,7 @@
  *
  * const brand = Hct.hex("#0be07d");
  * const darker = brand.with({ t: 40 });
- * console.log(darker.hex.hex);
+ * console.log(darker.hex);
  * ```
  */
 
@@ -190,13 +190,13 @@ export class Hct {
 	}
 
 	/** Opaque lowercase hex string (`#rrggbb`). */
-	get hex(): { hex: string } {
-		return { hex: hexFromArgb(this.packedArgb) };
+	get hex(): string {
+		return hexFromArgb(this.packedArgb);
 	}
 
 	/** Hex string including the alpha byte (`#rrggbbaa`). */
-	get hexa(): { hexa: string } {
-		return { hexa: hexaFromArgb(this.packedArgb) };
+	get hexa(): string {
+		return hexaFromArgb(this.packedArgb);
 	}
 
 	/** Opaque sRGB channels as 8-bit integers. */
@@ -236,7 +236,7 @@ export class Hct {
 
 	/** Hex string with alpha only when the color is translucent. */
 	toString(): string {
-		return this.alpha < 1 ? this.hexa.hexa : this.hex.hex;
+		return this.alpha < 1 ? this.hexa : this.hex;
 	}
 
 	/** Every supported color format in one JSON-serializable object. */

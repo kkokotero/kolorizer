@@ -152,7 +152,7 @@ export function createColorRelations(seed: ColorInput): ColorRelations {
 		if (sampleCache !== undefined) return sampleCache;
 		sampleCache = Array.from({ length: 361 }, (_, hue) => {
 			const color = Hct.from(hue, primary.chroma, primary.tone);
-			return Hct.hex(color.hex.hex);
+			return Hct.hex(color.hex);
 		});
 		return sampleCache;
 	};

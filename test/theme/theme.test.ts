@@ -178,8 +178,8 @@ describe("tonal palettes", () => {
 		expect(palette.getTone(40)).toBe(palette.getTone(40));
 		expect(palette.getTone(-1)).toBe(palette.getTone(0));
 		expect(palette.getTone(101)).toBe(palette.getTone(100));
-		expect(palette.getTone(0).hex.hex).toBe("#000000");
-		expect(palette.getTone(100).hex.hex).toBe("#ffffff");
+		expect(palette.getTone(0).hex).toBe("#000000");
+		expect(palette.getTone(100).hex).toBe("#ffffff");
 	});
 
 	it("rejects non-finite tones instead of caching invalid colors", () => {
@@ -267,8 +267,8 @@ describe("theme generation", () => {
 		expect(theme.schemes.dark.palettes["brand"]).toBe(brandPalette);
 		expect(theme.schemes.light.primary).toBe(brandPalette.getTone(35));
 		expect(theme.schemes.dark.primary).toBe(brandPalette.getTone(85));
-		expect(campaignPalette.getTone(40).hex.hex).not.toBe(
-			brandPalette.getTone(40).hex.hex,
+		expect(campaignPalette.getTone(40).hex).not.toBe(
+			brandPalette.getTone(40).hex,
 		);
 	});
 
@@ -343,11 +343,11 @@ describe("built-in color variants", () => {
 
 			expect(light).toBeInstanceOf(Scheme);
 			expect(dark).toBeInstanceOf(Scheme);
-			expect(light.primary.hex.hex).toBe(lightPrimary);
-			expect(dark.primary.hex.hex).toBe(darkPrimary);
-			expect(light.onPrimary.hex.hex).toBe(lightOnPrimary);
-			expect(light.secondary.hex.hex).toBe(lightSecondary);
-			expect(light.tertiary.hex.hex).toBe(lightTertiary);
+			expect(light.primary.hex).toBe(lightPrimary);
+			expect(dark.primary.hex).toBe(darkPrimary);
+			expect(light.onPrimary.hex).toBe(lightOnPrimary);
+			expect(light.secondary.hex).toBe(lightSecondary);
+			expect(light.tertiary.hex).toBe(lightTertiary);
 		},
 	);
 

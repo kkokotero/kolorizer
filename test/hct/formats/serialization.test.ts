@@ -22,8 +22,8 @@ describe("serializeColorFormats", () => {
 			rgb: { r: 1, g: 2, b: 3 },
 			rgba: { r: 1, g: 2, b: 3, a: 0.5 },
 			argb: { a: 128, r: 1, g: 2, b: 3 },
-			hex: { hex: "#010203" },
-			hexa: { hexa: "#01020380" },
+			hex: "#010203",
+			hexa: "#01020380",
 			hsl: { h: 210, s: 50, l: 1 },
 			hsla: { h: 210, s: 50, l: 1, a: 0.5 },
 		} satisfies HctFormatSet;
@@ -65,11 +65,11 @@ describe("serializeColorFormats", () => {
 			},
 			get hex() {
 				counts.hex++;
-				return { hex: "#010203" };
+				return "#010203";
 			},
 			get hexa() {
 				counts.hexa++;
-				return { hexa: "#01020380" };
+				return "#01020380";
 			},
 			get hsl() {
 				counts.hsl++;
@@ -101,8 +101,8 @@ describe("serializeColorFormats", () => {
 			rgb: { r: 1, g: 2, b: 3 },
 			rgba: { r: 1, g: 2, b: 3, a: 1 },
 			argb: { a: 255, r: 1, g: 2, b: 3 },
-			hex: { hex: "#010203" },
-			hexa: { hexa: "#010203ff" },
+			hex: "#010203",
+			hexa: "#010203ff",
 			hsl: { h: 210, s: 50, l: 1 },
 			hsla: { h: 210, s: 50, l: 1, a: 1 },
 		} satisfies HctFormatSet;

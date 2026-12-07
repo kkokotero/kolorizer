@@ -61,7 +61,7 @@ const PROFILES: readonly Profile[] = [
  *   strength: "strong",
  *   minContrast: 4.5,
  * });
- * console.log(result.corrected.hex.hex, result.contrast?.passesAA);
+ * console.log(result.corrected.hex, result.contrast?.passesAA);
  * ```
  */
 export const correctColor = (

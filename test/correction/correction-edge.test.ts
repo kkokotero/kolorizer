@@ -57,12 +57,12 @@ describe("adjustToneForContrast edge cases", () => {
 		expect(
 			adjustToneForContrast("#777777", "#ffffff", 22, {
 				prefer: "darker",
-			}).hex.hex,
+			}).hex,
 		).toBe("#000000");
 		expect(
 			adjustToneForContrast("#777777", "#000000", 22, {
 				prefer: "lighter",
-			}).hex.hex,
+			}).hex,
 		).toBe("#ffffff");
 	});
 
@@ -80,8 +80,8 @@ describe("adjustToneForContrast edge cases", () => {
 			{ backdrop: "#000000" },
 		);
 
-		expect(whiteOverWhiteBackdrop.hex.hex).not.toBe("#ffffff");
-		expect(whiteOverBlackBackdrop.hex.hex).toBe("#ffffff");
+		expect(whiteOverWhiteBackdrop.hex).not.toBe("#ffffff");
+		expect(whiteOverBlackBackdrop.hex).toBe("#ffffff");
 	});
 });
 
@@ -103,7 +103,7 @@ describe("correctColor edge cases", () => {
 		const result = correctColor(original, { against: "#ffffff" });
 
 		expect(result.changed).toBe(false);
-		expect(result.corrected.hex.hex).toBe(original.hex.hex);
+		expect(result.corrected.hex).toBe(original.hex);
 		expect(result.contrast?.ratio).toBeCloseTo(
 			getContrastRatio(original, "#ffffff"),
 			10,

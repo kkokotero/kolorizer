@@ -66,7 +66,7 @@ describe("candidate generation edge cases", () => {
 
 	it("deduplicates candidates across families", () => {
 		const candidates = createCandidates(Hct.hex("#808080"), {});
-		const hexes = candidates.map((candidate) => candidate.color.hex.hex);
+		const hexes = candidates.map((candidate) => candidate.color.hex);
 
 		expect(candidates.length).toBeGreaterThan(0);
 		expect(new Set(hexes).size).toBe(hexes.length);

@@ -38,8 +38,8 @@ import { Hct } from "kolorizer/hct";
 const brand = Hct.hex("#0be07d");
 const darker = brand.with({ t: 40 });
 
-console.log(darker.hex.hex); // a darker green
-console.log(brand.hex.hex); // #0be07d, unchanged
+console.log(darker.hex); // a darker green
+console.log(brand.hex); // #0be07d, unchanged
 ```
 
 You can also start from coordinates or raw channels:
@@ -101,7 +101,7 @@ const result = correctColorPair("#00ff40", "#ff0000", {
 	strength: "medium",
 });
 
-console.log(result.upper.corrected.hex.hex);
+console.log(result.upper.corrected.hex);
 console.log(result.contrast.ratio);
 console.log(result.contrast.passesAA);
 ```
@@ -117,7 +117,7 @@ const result = correctColor("#0be07d", {
 	strength: "soft",
 });
 
-console.log(result.corrected.hex.hex);
+console.log(result.corrected.hex);
 console.log(result.contrast?.passesAA);
 ```
 
@@ -166,8 +166,8 @@ const theme = createTheme("#6750a4", {
 	paletteSeeds: { secondary: "#00a884" },
 });
 
-console.log(theme.schemes.light.primary.hex.hex);
-console.log(theme.schemes.dark.surface.hex.hex);
+console.log(theme.schemes.light.primary.hex);
+console.log(theme.schemes.dark.surface.hex);
 ```
 
 Palettes render tones on demand and cache them, so asking for tone 40 twice
@@ -223,7 +223,7 @@ const extendedTheme = createTheme("#6750a4", {
 });
 
 console.log(
-	extendedTheme.schemes.light.palettes["campaign"].getTone(40).hex.hex,
+	extendedTheme.schemes.light.palettes["campaign"].getTone(40).hex,
 );
 ```
 

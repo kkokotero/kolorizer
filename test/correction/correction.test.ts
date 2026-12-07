@@ -14,7 +14,7 @@ describe("adjustToneForContrast", () => {
 	it("returns the source when it already meets the target", () => {
 		const adjusted = adjustToneForContrast("#ffffff", "#000000", 4.5);
 
-		expect(adjusted.hex.hex).toBe("#ffffff");
+		expect(adjusted.hex).toBe("#ffffff");
 	});
 
 	it("darkens a color that fails against white", () => {
@@ -140,7 +140,7 @@ describe("correctColor", () => {
 		const result = correctColor(original);
 
 		expect(result.changed).toBe(false);
-		expect(result.corrected.hex.hex).toBe(original.hex.hex);
+		expect(result.corrected.hex).toBe(original.hex);
 	});
 
 	it("enforces a contrast target for the upper layer", () => {
@@ -165,7 +165,7 @@ describe("correctColor", () => {
 
 		expect(result.corrected.tone).toBeGreaterThan(original.tone);
 		expect(result.contrast?.upper).toBe("#000000");
-		expect(result.contrast?.under).toBe(result.corrected.hex.hex);
+		expect(result.contrast?.under).toBe(result.corrected.hex);
 		expect(result.contrast?.ratio).toBeGreaterThanOrEqual(7);
 	});
 
@@ -176,7 +176,7 @@ describe("correctColor", () => {
 			chromaRange: [0, 200],
 		});
 
-		expect(result.corrected.hex.hex).toBe("#000000");
+		expect(result.corrected.hex).toBe("#000000");
 		expect(result.changed).toBe(false);
 	});
 });

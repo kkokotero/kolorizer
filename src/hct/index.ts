@@ -19,7 +19,7 @@
  * const color = Hct.from(240, 48, 50);
  *
  * console.log(color.hct); // { h: 240, c: ..., t: 50 }
- * console.log(color.hex.hex); // opaque hex string
+ * console.log(color.hex); // opaque hex string
  * ```
  *
  * @packageDocumentation

@@ -118,7 +118,7 @@ describe("tonal palette edge cases", () => {
 
 		expect(fromHct.hue).toBeCloseTo(seed.hue, 10);
 		expect(fromHct.chroma).toBeCloseTo(seed.chroma, 10);
-		expect(fromHct.getTone(40).hex.hex).toBe(fromHex.getTone(40).hex.hex);
+		expect(fromHct.getTone(40).hex).toBe(fromHex.getTone(40).hex);
 	});
 });
 
@@ -160,10 +160,10 @@ describe("theme generation edge cases", () => {
 		const light = theme.schemes.light as ExposedScheme;
 
 		expect(light.sources).toHaveLength(3);
-		expect(light.sources[0]?.hex.hex).toBe("#6750a4");
-		expect(light.sources[1]?.hex.hex).toBe("#00a884");
-		expect(light.sources[2]?.hex.hex).toBe("#b3261e");
-		expect(light.tertiarySourceColor.hex.hex).toBe("#00a884");
+		expect(light.sources[0]?.hex).toBe("#6750a4");
+		expect(light.sources[1]?.hex).toBe("#00a884");
+		expect(light.sources[2]?.hex).toBe("#b3261e");
+		expect(light.tertiarySourceColor.hex).toBe("#00a884");
 	});
 
 	it("falls back to the seed when no second source color exists", () => {
@@ -239,7 +239,7 @@ describe("scheme robustness across variants and seeds", () => {
 					for (const role of ROLES) {
 						const color = roles[role]!;
 
-						expect(/^#[0-9a-f]{6}$/.test(color.hex.hex)).toBe(true);
+						expect(/^#[0-9a-f]{6}$/.test(color.hex)).toBe(true);
 						expect(Number.isFinite(color.hue)).toBe(true);
 						expect(Number.isFinite(color.chroma)).toBe(true);
 						expect(color.tone).toBeGreaterThanOrEqual(0);
@@ -256,10 +256,10 @@ describe("scheme robustness across variants and seeds", () => {
 		const { light, dark } = createTheme("#6750a4", { scheme: Scheme }).schemes;
 
 		for (const scheme of [light, dark]) {
-			expect(scheme.primary.hex.hex).toMatch(/^#[0-9a-f]{6}$/);
-			expect(scheme.onPrimary.hex.hex).toMatch(/^#[0-9a-f]{6}$/);
-			expect(scheme.surface.hex.hex).toMatch(/^#[0-9a-f]{6}$/);
-			expect(scheme.onSurface.hex.hex).toMatch(/^#[0-9a-f]{6}$/);
+			expect(scheme.primary.hex).toMatch(/^#[0-9a-f]{6}$/);
+			expect(scheme.onPrimary.hex).toMatch(/^#[0-9a-f]{6}$/);
+			expect(scheme.surface.hex).toMatch(/^#[0-9a-f]{6}$/);
+			expect(scheme.onSurface.hex).toMatch(/^#[0-9a-f]{6}$/);
 			expect(scheme.surfaceTint.toArgb()).toBe(scheme.primary.toArgb());
 		}
 	});

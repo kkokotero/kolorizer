@@ -17,7 +17,7 @@ describe("Hct reference color vectors", () => {
 			{ h: 120, c: 0, t: 99, hex: "#fcfcfc" },
 			{ h: 180, c: 60, t: 99, hex: "#f3fffa" },
 		])("converts HCT($h, $c, $t) to $hex", ({ h, c, t, hex }) => {
-			expect(Hct.from(h, c, t).hex).toEqual({ hex });
+			expect(Hct.from(h, c, t).hex).toBe(hex);
 		});
 
 		it.each([
@@ -87,7 +87,7 @@ describe("Hct reference color vectors", () => {
 			{ t: 80, hex: "#a9cdd3" },
 			{ t: 90, hex: "#c5e9ef" },
 		])("maps tone $t of a muted blue to $hex", ({ t, hex }) => {
-			expect(Hct.from(210, 20, t).hex).toEqual({ hex });
+			expect(Hct.from(210, 20, t).hex).toBe(hex);
 		});
 	});
 });
